@@ -3,16 +3,21 @@ import React, { useEffect, useRef, useState } from 'react';
 export default function CustomCursor() {
   const ringRef = useRef(null);
   const dotRef = useRef(null);
-  const [cursorMode, setCursorMode] = useState('default'); // 'default' | 'shop' | 'zoom' | 'pointer'
+  const [mode, setMode] = useState('default'); // 'default' | 'pointer' | 'inspect'
+  const [label, setLabel] = useState('');
 
   useEffect(() => {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
+    if (typeof window === 'undefined' || !window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
     let rafId;
 
-    const onMouseMove = (e) => {
+    const handleMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (dotRef.current) {
@@ -20,31 +25,38 @@ export default function CustomCursor() {
       }
 
       const target = e.target;
-      if (!target) return;
-      const modeEl = target.closest('[data-cursor]');
-      if (modeEl) {
-        setCursorMode(modeEl.getAttribute('data-cursor') || 'default');
-      } else if (target.closest('button, a, [role="button"]')) {
-        setCursorMode('pointer');
-      } else {
-        setCursorMode('default');
+      if (target && target.closest) {
+        const inspectEl = target.closest('[data-cursor="inspect"]');
+        if (inspectEl) {
+          setMode('inspect');
+          setLabel(inspectEl.getAttribute('data-cursor-label') || 'VIEW');
+          return;
+        }
+        const clickable = target.closest('a, button, [role="button"], input, select, textarea');
+        if (clickable) {
+          setMode('pointer');
+          setLabel('');
+          return;
+        }
       }
+      setMode('default');
+      setLabel('');
     };
 
-    const animate = () => {
+    const tick = () => {
       ringX += (mouseX - ringX) * 0.18;
       ringY += (mouseY - ringY) * 0.18;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
-      rafId = requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    rafId = requestAnimationFrame(animate);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mousemove', handleMove);
       cancelAnimationFrame(rafId);
     };
   }, []);
@@ -53,18 +65,22 @@ export default function CustomCursor() {
     <>
       <div
         ref={ringRef}
-        className={`custom-cursor-ring mode-${cursorMode}`}
+        className={`fg-cursor-ring ${mode === 'pointer' ? 'is-pointer' : ''} ${
+          mode === 'inspect' ? 'is-inspect' : ''
+        }`}
         aria-hidden="true"
       >
-        {cursorMode === 'shop' && <span className="cursor-badge-text">SHOP</span>}
-        {cursorMode === 'zoom' && <span className="cursor-badge-text">ZOOM</span>}
+        {mode === 'inspect' && (
+          <span className="font-mono text-[9px] tracking-[0.22em] text-[#E8CF8E] uppercase">
+            {label}
+          </span>
+        )}
       </div>
       <div
         ref={dotRef}
-        className={`custom-cursor-dot mode-${cursorMode}`}
+        className={`fg-cursor-dot ${mode === 'inspect' ? 'opacity-0' : ''}`}
         aria-hidden="true"
       />
     </>
   );
 }
-

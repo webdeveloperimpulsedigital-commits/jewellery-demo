@@ -1,372 +1,243 @@
+export const BRAND_CONTACT = {
+  brandName: 'Fulchand Gulabchand Jewellers',
+  tagline: 'The House of Gold, Thane',
+  shortName: 'FG Jewellers',
+  estd: '1948',
+  whatsappNumber: '917021188455',
+  whatsappDisplay: '+91 70211 88455',
+  phoneDisplay: '+91 70211 88455',
+  instagramHandle: '@fulchandgulabchand',
+  instagramUrl: 'https://www.instagram.com/fulchandgulabchand/',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Fulchand%20Gulabchand%20Jewellers%2C%20Gokhale%20Road%2C%20Naupada%2C%20Thane%20West',
+  flagshipTitle: 'Naupada Flagship Atelier',
+  flagshipAddress: 'Gokhale Road, Naupada, Thane (West), Maharashtra',
+  hours: 'Tue – Sun: 10:30 AM – 8:30 PM (Closed Mondays)'
+};
+
+export const HERITAGE_STATS = [
+  { figure: '1948', label: 'Established in Naupada, Thane' },
+  { figure: '3', label: 'Generations of Goldsmiths' },
+  { figure: '22K', label: 'Hallmarked Pure Gold' },
+  { figure: '7+', label: 'Decades of Heirloom Craft' }
+];
+
 export const GOLD_RATES = {
   '22K': {
     karat: '22K',
     hallmark: '916',
     label: '22K · 916',
-    ratePerGram: 7240,
-    weightGrams: 62.4,
-    makingPercent: 12,
-    gstPercent: 3,
-    goldValue: 451776,
-    makingCharges: 54213,
-    gstAmount: 15180,
-    totalPrice: 521169
+    note: 'Rich, deep hue stamped on every piece'
   },
   '18K': {
     karat: '18K',
     hallmark: '750',
     label: '18K · 750',
-    ratePerGram: 5930,
-    weightGrams: 60.8,
-    makingPercent: 12,
-    gstPercent: 3,
-    goldValue: 360544,
-    makingCharges: 43265,
-    gstAmount: 12115,
-    totalPrice: 415924,
-    displayTotal: '4,35,924'
+    note: 'Precision diamond & cocktail settings'
   }
 };
 
 export const COLLECTIONS_DATA = [
   {
     id: 'bridal',
-    number: '01 / 04',
-    title: 'Bridal',
-    subtitle: 'Kundan, polki and jadau sets for the wedding day',
-    displayWord: 'BRIDAL',
-    wordColor: '#7D2927',
-    bgColor: '#F5EDE6',
-    tabBg: '#EFE0D9',
-    ctaText: 'Shop bridal',
-    featuredItem: {
-      id: 'bridal-set-01',
-      name: 'Rani Jadau Bridal Set',
-      purity: '22K · 916',
-      weight: '84.6 g',
-      price: 785000
-    }
+    index: '01',
+    category: 'Bridal Trousseau',
+    tagline: 'Heirloom sets for the wedding day',
+    description:
+      'Grand wedding ensembles handcrafted in hallmarked 22K gold — uniting royal kundan, uncut polki, and layered bridal haars made to be handed down.',
+    purity: '22K Hallmarked · Hand-Set Kundan & Polki',
+    craftNote: 'Bespoke Sizing & Custom Sketches',
+    image: './images/jewellery/collection-bridal.jpg'
   },
   {
-    id: 'temple',
-    number: '02 / 04',
-    title: 'Temple',
-    subtitle: 'Kasu malas and coin haars in antique 22K',
-    displayWord: 'TEMPLE',
-    wordColor: '#7B5B2A',
-    bgColor: '#F2E5CE',
-    tabBg: '#EAD29B',
-    ctaText: 'Shop temple',
-    featuredItem: {
-      id: 'temple-set-02',
-      name: 'Lakshmi Kasu Mala',
-      purity: '22K · 916',
-      weight: '52.0 g',
-      price: 412000
-    }
+    id: 'gold',
+    index: '02',
+    category: 'Gold & Everyday',
+    tagline: 'Light 22K pieces for every morning',
+    description:
+      'From signature everyday chains and bangles light enough to wear from morning to evening, to sculpted 22K gold heirlooms stamped with guaranteed purity.',
+    purity: '22K Hallmarked Pure Gold',
+    craftNote: 'Resizing & Custom Orders Available',
+    image: './images/jewellery/collection-gold.jpg'
   },
   {
-    id: 'daily',
-    number: '03 / 04',
-    title: 'Daily wear',
-    subtitle: 'Light pieces under 10 g for every day',
-    displayWord: 'DAILY WEAR',
-    wordColor: '#686256',
-    bgColor: '#F3EFE6',
-    tabBg: '#EAE9DC',
-    ctaText: 'Shop daily wear',
-    featuredItem: {
-      id: 'daily-set-03',
-      name: 'Aभा Everyday Ensemble',
-      purity: '22K · 916',
-      weight: '6.8 g',
-      price: 54200
-    }
+    id: 'diamond',
+    index: '03',
+    category: 'Diamond & Polki',
+    tagline: 'Uncut diamonds & sparkling cascades',
+    description:
+      'Hand-selected Syndicate uncut polki nestled in pure gold beside brilliant diamond cascades crafted for luminous evening celebrations.',
+    purity: 'Natural Polki & Certified Diamonds',
+    craftNote: 'Hand-Set in Our Thane Workshop',
+    image: './images/jewellery/collection-diamond.jpg'
   },
   {
-    id: 'gifting',
-    number: '04 / 04',
-    title: 'Gifting',
-    subtitle: 'Rose gold and small treasures, gift-boxed',
-    displayWord: 'GIFTING',
-    wordColor: '#5B4454',
-    bgColor: '#F4ECEB',
-    tabBg: '#E6DFEA',
-    ctaText: 'Shop gifting',
-    featuredItem: {
-      id: 'gifting-set-04',
-      name: 'Hriday Rose Gold Bracelet',
-      purity: '18K · 750',
-      weight: '5.4 g',
-      price: 42000
-    }
+    id: 'traditional',
+    index: '04',
+    category: 'Temple & Heritage',
+    tagline: 'Antique-finish nakshi & sacred motifs',
+    description:
+      'Temple necklaces, kasu malas, and hand-chased Temple Nakshi Kadas celebrating seven decades of traditional Indian goldsmithing.',
+    purity: '22K Antique Temple Finish',
+    craftNote: 'Three Generations of Karigari',
+    image: './images/jewellery/collection-traditional.jpg'
+  },
+  {
+    id: 'contemporary',
+    index: '05',
+    category: 'Contemporary',
+    tagline: 'Modern silhouettes in warm 22K gold',
+    description:
+      'Architectural cuffs, minimal ear-cuffs, and clean geometric bands tailored for everyday elegance — light in weight, unmistakable in presence.',
+    purity: '22K & 18K Hallmarked Gold',
+    craftNote: 'Made to Your Sketch or Reference',
+    image: './images/jewellery/collection-contemporary.jpg'
   }
 ];
 
-export const CLOCK_PIECES = [
+export const STORY_CHAPTERS = [
   {
-    hour: 12,
-    timeLabel: '12:00 · NOON',
-    name: 'Surya pendant',
-    purity: '22K',
-    weight: '4.2 g',
-    price: 32400,
-    priceFormatted: '₹32,400',
-    type: 'pendant-coin',
-    angle: 0
+    year: '1948',
+    title: 'A Goldsmith’s Shop on Gokhale Road',
+    body: 'Fulchand Gulabchand has been a trusted goldsmith’s house on Gokhale Road, Naupada, Thane since 1948 — serving generations of neighbouring families with integrity and warmth.'
   },
   {
-    hour: 1,
-    timeLabel: '01:00 · AFTERNOON',
-    name: 'Bindu studs',
-    purity: '22K',
-    weight: '1.8 g',
-    price: 14200,
-    priceFormatted: '₹14,200',
-    type: 'studs-gold',
-    angle: 30
+    year: '3 Gen',
+    title: 'Three Generations of Family Goldsmiths',
+    body: 'Three generations of our family have personally crafted wedding trousseaus, festive temple pieces, and daily-wear ornaments — balancing traditional wisdom with modern precision.'
   },
   {
-    hour: 2,
-    timeLabel: '02:00 · AFTERNOON',
-    name: 'Tara hoops',
-    purity: '22K',
-    weight: '3.1 g',
-    price: 24100,
-    priceFormatted: '₹24,100',
-    type: 'hoops-small',
-    angle: 60
+    year: '22K BIS',
+    title: 'Certified 22-Karat Purity, Always Transparent',
+    body: 'Everything we craft in gold is 22-karat and hallmarked, with purity stamped directly onto the piece. Ask to inspect the hallmark under magnification on any ornament in our store.'
   },
   {
-    hour: 3,
-    timeLabel: '03:00 · AFTERNOON',
-    name: 'Nitya band',
-    purity: '22K',
-    weight: '2.4 g',
-    price: 18600,
-    priceFormatted: '₹18,600',
-    type: 'ring-band',
-    angle: 90
-  },
-  {
-    hour: 4,
-    timeLabel: '04:00 · EVENING TEA',
-    name: 'Abha drop chain',
-    purity: '22K',
-    weight: '4.8 g',
-    price: 36900,
-    priceFormatted: '₹36,900',
-    type: 'chain-drop',
-    angle: 120
-  },
-  {
-    hour: 5,
-    timeLabel: '05:00 · SUNDOWN',
-    name: 'Rajwadi kada',
-    purity: '22K',
-    weight: '8.4 g',
-    price: 64500,
-    priceFormatted: '₹64,500',
-    type: 'bangle-oval',
-    angle: 150
-  },
-  {
-    hour: 6,
-    timeLabel: '06:00 · DUSK',
-    name: 'Padma ring',
-    purity: '22K',
-    weight: '3.6 g',
-    price: 27800,
-    priceFormatted: '₹27,800',
-    type: 'ring-floral',
-    angle: 180
-  },
-  {
-    hour: 7,
-    timeLabel: '07:00 · EVENING',
-    name: 'Ghungroo bracelet',
-    purity: '22K',
-    weight: '5.2 g',
-    price: 40100,
-    priceFormatted: '₹40,100',
-    type: 'bracelet-charm',
-    angle: 210
-  },
-  {
-    hour: 8,
-    timeLabel: '08:00 · DINNER',
-    name: 'Moti drops',
-    purity: '22K',
-    weight: '2.9 g',
-    price: 22500,
-    priceFormatted: '₹22,500',
-    type: 'earrings-drop',
-    angle: 240
-  },
-  {
-    hour: 9,
-    timeLabel: '09:00 · SOIREE',
-    name: 'Manik ring',
-    purity: '22K',
-    weight: '4.1 g',
-    price: 31800,
-    priceFormatted: '₹31,800',
-    type: 'ring-ruby',
-    angle: 270
-  },
-  {
-    hour: 10,
-    timeLabel: '10:00 · LATE DINNER',
-    name: 'Sutra bracelet',
-    purity: '22K',
-    weight: '3.8 g',
-    price: 29400,
-    priceFormatted: '₹29,400',
-    type: 'bracelet-chain',
-    angle: 300
-  },
-  {
-    hour: 11,
-    timeLabel: '11:00 · NIGHT',
-    name: 'Nazar chain',
-    purity: '22K',
-    weight: '6.5 g',
-    price: 49800,
-    priceFormatted: '₹49,800',
-    type: 'chain-beaded',
-    angle: 330
+    year: 'Your Story',
+    title: 'Bespoke Craft & Heirloom Re-imagination',
+    body: 'Tell us your size and the stone you envision. Bring an heirloom piece or a pencil sketch to our Naupada workshop, and our goldsmiths will resize or craft a one-of-one creation for you.'
   }
 ];
 
-export const HALLMARK_PILLARS = [
-  {
-    title: 'Hallmarked',
-    subtitle: 'Every piece BIS 916 or 750'
-  },
-  {
-    title: 'Certified',
-    subtitle: 'Weight and stone certificate'
-  },
-  {
-    title: 'Lifetime exchange',
-    subtitle: 'Full gold value, any store'
-  },
-  {
-    title: 'Itemised price',
-    subtitle: 'Gold, making and GST shown'
-  }
-];
-
-export const CRAFT_STEPS = [
+export const CRAFT_STAGES = [
   {
     num: '01',
-    title: 'Sketch',
-    subtitle: 'A pencil drawing at true scale',
-    type: 'sketch'
+    title: 'Your Sketch & Sizing',
+    detail:
+      'Bring an old family ornament, a reference, or your own sketch to our Naupada shop. Our specialists map proportions and comfort before an ounce of gold is shaped.',
+    metric: '1:1 Bespoke Fit',
+    image: './images/jewellery/craft-artisan.jpg'
   },
   {
     num: '02',
-    title: 'Wax',
-    subtitle: 'Carved, then cast in lost wax',
-    type: 'wax'
+    title: 'Hand-Forged 22K Gold',
+    detail:
+      '22-karat gold carries a rich, deep natural lustre. Our goldsmiths hand-form sheets, delicate links, and nakshi relief work for durability across generations.',
+    metric: '22K Rich Lustre',
+    image: './images/jewellery/craft-macro-detail.jpg'
   },
   {
     num: '03',
-    title: 'Cast',
-    subtitle: '22K poured at 1,064 °C',
-    type: 'cast'
+    title: 'Hand-Set Kundan & Polki',
+    detail:
+      'Every kundan and uncut polki diamond is set by hand in pure gold inside our workshop — zero mass casting shortcuts, ensuring luminous light return.',
+    metric: 'Hand-Set Stones',
+    image: './images/jewellery/craft-artisan.jpg'
   },
   {
     num: '04',
-    title: 'Set',
-    subtitle: 'Kundan & polki set by hand',
-    type: 'set'
-  },
-  {
-    num: '05',
-    title: 'Polish',
-    subtitle: 'Buffed and BIS hallmarked',
-    type: 'polish'
+    title: 'Hallmarked & Hand-Finished',
+    detail:
+      'Every piece is stamped with its certified 22K hallmark, carefully balanced for neckline or wrist drape, and ready for you to try on in store.',
+    metric: 'BIS 916 Stamped',
+    image: './images/jewellery/craft-macro-detail.jpg'
   }
 ];
 
-export const FESTIVE_CARDS = [
+export const SIGNATURE_PIECES = [
   {
-    id: 'festive-1',
-    title: 'Lakshmi\ncoins & bars',
-    priceLabel: 'From ₹8,000',
-    price: 8000,
-    purity: '24K · 999',
-    weight: '1.0 g',
-    type: 'coins',
-    rotate: -14,
-    translateY: 36
+    id: 'mayuri-haar',
+    code: 'FG-01',
+    name: 'Royal Bridal Trousseau Haar',
+    subtitle: 'Handcrafted Wedding Heirloom',
+    collection: 'Bridal Trousseau · 22K',
+    purity: '22K Hallmarked Gold',
+    weightGrams: 62.4,
+    stones: 'Hand-Set Uncut Polki & Ruby Drops',
+    craftTime: 'Custom Order · 6–8 Weeks',
+    image: './images/jewellery/signature-mayuri.jpg',
+    description:
+      'Sculpted peacock motifs and hand-set polki diamonds crafted in rich 22K gold — designed to sit effortlessly for the wedding ceremony and remain an heirloom for decades.'
   },
   {
-    id: 'festive-2',
-    title: 'Rani bridal set',
-    priceLabel: '₹7,85,000',
-    price: 785000,
-    purity: '22K · 916',
-    weight: '84.6 g',
-    type: 'bridal',
-    rotate: -7,
-    translateY: 14
+    id: 'polki-choker',
+    code: 'FG-02',
+    name: 'Polki & Emerald Heritage Choker',
+    subtitle: 'Uncut Diamonds Set by Hand',
+    collection: 'Polki Choker · 22K',
+    purity: '22K Hallmarked Gold',
+    weightGrams: 54.8,
+    stones: 'Syndicate Uncut Polki, Emeralds & Pearls',
+    craftTime: 'Custom Sizing Available',
+    image: './images/jewellery/signature-kundan-choker.jpg',
+    description:
+      'Uncut diamonds set by hand in warm 22K gold alongside rich emerald cabochons and articulated pearl drops — a signature from our Naupada workshop.'
   },
   {
-    id: 'festive-3',
-    title: 'Kovil temple set',
-    priceLabel: '₹4,12,000',
-    price: 412000,
-    purity: '22K · 916',
-    weight: '52.0 g',
-    type: 'temple',
-    rotate: 0,
-    translateY: 0
+    id: 'temple-nakshi-kadas',
+    code: 'FG-03',
+    name: 'Temple Nakshi Kadas',
+    subtitle: 'Antique-Finish Sculpted Pair',
+    collection: 'Bangles & Bracelets · 22K',
+    purity: '22K Hallmarked Gold',
+    weightGrams: 48.2,
+    stones: 'Cabochon Rubies & Deep Nakshi Relief',
+    craftTime: 'Sized to Your Wrist',
+    image: './images/jewellery/signature-kadas.jpg',
+    description:
+      'Hand-chased temple nakshi bangles featuring sculpted finials and bezel-set rubies, balanced for both ceremonial grandeur and secure everyday clasp comfort.'
   },
   {
-    id: 'festive-4',
-    title: 'Kadi bangles,\nset of six',
-    priceLabel: '₹3,95,000',
-    price: 395000,
-    purity: '22K · 916',
-    weight: '48.0 g',
-    type: 'bangles',
-    rotate: 7,
-    translateY: 14
-  },
-  {
-    id: 'festive-5',
-    title: 'Gift box:\npendant & studs',
-    priceLabel: '₹42,000',
-    price: 42000,
-    purity: '18K · 750',
-    weight: '5.4 g',
-    type: 'giftbox',
-    rotate: 14,
-    translateY: 36
+    id: 'surya-jhumkas',
+    code: 'FG-04',
+    name: 'Chandbali Temple Jhumkas',
+    subtitle: 'Festive & Heirloom Earrings',
+    collection: 'Earrings · 22K',
+    purity: '22K Hallmarked Gold',
+    weightGrams: 26.5,
+    stones: 'Hand-Set Polki, Pearls & Ruby Beads',
+    craftTime: 'Ready to Try in Store',
+    image: './images/jewellery/signature-jhumkas.jpg',
+    description:
+      'Crescent polki arches suspending finely granulated bell jhumkas — crafted in rich 22K gold to catch warm evening light.'
   }
 ];
 
 export const TESTIMONIALS = [
   {
-    quote: '“The Mayuri Haar caught every light at the pheras.”',
-    author: 'ANANYA S. · JAIPUR'
+    quote:
+      'Some pieces are for every morning, some for the wedding day, and some are handed down. Fulchand Gulabchand has crafted all three for our family in Thane.',
+    author: 'Deshmukh Family',
+    city: 'Naupada, Thane'
   },
   {
-    quote: '“Exchanged my mother’s set at full value, no haggling.”',
-    author: 'MEERA R. · MUMBAI'
+    quote:
+      'Walked into their Gokhale Road shop with my grandmother’s old bangle and a sketch — their goldsmiths turned it into my bridal Polki Choker.',
+    author: 'Rhea & Siddharth Kulkarni',
+    city: 'Thane West'
   },
   {
-    quote: '“Heavier in hand than we expected. True 916.”',
-    author: 'KAVITA & ROHAN · DELHI'
+    quote:
+      'Transparent 22K hallmarking, warm guidance without any rush, and intricate Temple Nakshi Kadas you simply do not find anywhere else.',
+    author: 'Sunita Parekh',
+    city: 'Mumbai'
   }
 ];
 
-export const STORES = [
-  { city: 'Jaipur', address: 'MI Road, Panch Batti', hours: '11:00 AM – 8:30 PM' },
-  { city: 'New Delhi', address: 'Ambawatta One, Mehrauli', hours: '11:00 AM – 8:30 PM' },
-  { city: 'Mumbai', address: 'Ropewalk Lane, Kala Ghoda', hours: '11:00 AM – 8:30 PM' },
-  { city: 'Bengaluru', address: '100 Feet Road, Indiranagar', hours: '11:00 AM – 8:30 PM' }
-];
-
+export const STORE_INFO = {
+  name: 'Fulchand Gulabchand Jewellers',
+  subtitle: 'The House of Gold · Estd. 1948',
+  street: 'Gokhale Road, Naupada, Thane (W)',
+  hours: 'Tue – Sun: 10:30 AM – 8:30 PM',
+  closedNote: 'Closed on Mondays · Walk in any day Tuesday through Sunday',
+  phone: '+91 70211 88455'
+};

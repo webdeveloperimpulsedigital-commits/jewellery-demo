@@ -1,56 +1,74 @@
-import React, { useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
+import AOS from 'aos';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
+import ScrollProgressOrb from './components/ScrollProgressOrb';
+import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import CollectionsSection from './components/CollectionsSection';
-import DailyWearClockSection from './components/DailyWearClockSection';
-import MayuriHaarSection from './components/MayuriHaarSection';
-import HallmarkSection from './components/HallmarkSection';
+import HallmarkGuaranteeSection from './components/HallmarkGuaranteeSection';
+import BrandStorySection from './components/BrandStorySection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
-import FestiveEditSection from './components/FestiveEditSection';
-import TestimonialsSection from './components/TestimonialsSection';
+import SignaturePiecesSection from './components/SignaturePiecesSection';
+import BridalBespokeSection from './components/BridalBespokeSection';
+import ContactSection from './components/ContactSection';
 import FooterSection from './components/FooterSection';
-import {
-  BagDrawer,
-  BookingModal,
-  TryOnModal,
-  SearchModal
-} from './components/Modals';
+import { FGRibbonDivider } from './components/FGSectionArchitecture';
+import { PieceDossierModal, BookingModal } from './components/Modals';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [bagItems, setBagItems] = useState([]);
-  const [bagOpen, setBagOpen] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+  const [selectedPiece, setSelectedPiece] = useState(null);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [tryOnOpen, setTryOnOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [activeCollectionIndex, setActiveCollectionIndex] = useState(0);
-  const [toastMessage, setToastMessage] = useState(null);
+  const [bookingTopic, setBookingTopic] = useState('');
 
-  const bagCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
-
-  const handleAddToBag = useCallback((newItem) => {
-    setBagItems((prev) => {
-      const existing = prev.find((i) => i.id === newItem.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === newItem.id ? { ...i, qty: i.qty + 1 } : i
-        );
-      }
-      return [...prev, { ...newItem, qty: 1 }];
+  useEffect(() => {
+    // Initialize AOS cleanly with single-trigger threshold so scrolled text never vanishes
+    AOS.init({
+      duration: 850,
+      easing: 'ease-out-cubic',
+      once: true,
+      mirror: false,
+      offset: 25
     });
 
-    setToastMessage(`${newItem.name} added to bag`);
+    const onLoad = () => AOS.refreshHard();
+    window.addEventListener('load', onLoad);
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+    });
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      window.removeEventListener('load', onLoad);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
+
+  const handlePreloaderDone = useCallback(() => {
+    setIntroReady(true);
     setTimeout(() => {
-      setToastMessage(null);
-    }, 2600);
-  }, []);
-
-  const handleRemoveFromBag = useCallback((id) => {
-    setBagItems((prev) => prev.filter((item) => item.id !== id));
-  }, []);
-
-  const handleClearBag = useCallback(() => {
-    setBagItems([]);
+      AOS.refreshHard();
+    }, 180);
   }, []);
 
   const handleScrollToSection = useCallback((sectionId) => {
@@ -60,110 +78,136 @@ export default function App() {
     }
   }, []);
 
-  const handleNavigateCollection = useCallback((colIdx) => {
-    setActiveCollectionIndex(colIdx);
-    const el = document.getElementById('collections');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleOpenBooking = useCallback((topic = '') => {
+    setBookingTopic(topic);
+    setBookingOpen(true);
   }, []);
 
+  const handleSelectCollectionEnquiry = useCallback(
+    (collection) => {
+      handleOpenBooking(`${collection.category} (${collection.purity})`);
+    },
+    [handleOpenBooking]
+  );
+
   return (
-    <div className="kanak-app">
-      {/* Preloader Curtain */}
-      <Preloader />
-
-      {/* Custom Interactive Cursor */}
+    <div className="min-h-screen bg-[#F6F1E7] text-[#1E1613] selection:bg-[#7A0D14] selection:text-[#F6F1E7]">
+      <Preloader onComplete={handlePreloaderDone} />
       <CustomCursor />
+      <ScrollProgressOrb />
 
-      {/* Fixed Top-Right Floating Bag Pill (visible across all sections as in video) */}
-      <button
-        type="button"
-        className="floating-bag-pill"
-        onClick={() => setBagOpen(true)}
-        aria-label={`Shopping bag with ${bagCount} items`}
-      >
-        <span className="bag-pill-label">Bag</span>
-        <span className="bag-pill-badge">{bagCount}</span>
-      </button>
+      <Navbar
+        onScrollToSection={handleScrollToSection}
+        onOpenBooking={() => handleOpenBooking('Visit Gokhale Road, Naupada Store')}
+      />
 
-      {/* Subtle Toast Notification on Add to Bag */}
-      {toastMessage && (
-        <div className="kanak-toast" role="status">
-          <span className="toast-seal">916</span>
-          <span>{toastMessage}</span>
-          <button type="button" onClick={() => setBagOpen(true)}>
-            View bag →
-          </button>
-        </div>
-      )}
-
-      {/* Main Page Content */}
       <main>
         <HeroSection
-          bagCount={bagCount}
-          onOpenBag={() => setBagOpen(true)}
-          onOpenBooking={() => setBookingOpen(true)}
-          onOpenSearch={() => setSearchOpen(true)}
-          onNavigateCollection={handleNavigateCollection}
           onScrollToSection={handleScrollToSection}
+          introReady={introReady}
+        />
+
+        <FGRibbonDivider
+          topColor="#F6F1E7"
+          bottomColor="#F6F1E7"
+          variant="crest-arch"
+          showKeystone
         />
 
         <CollectionsSection
-          activeCollectionIndex={activeCollectionIndex}
-          setActiveCollectionIndex={setActiveCollectionIndex}
-          onAddToBag={handleAddToBag}
+          onSelectCollectionEnquiry={handleSelectCollectionEnquiry}
           onScrollToSection={handleScrollToSection}
         />
 
-        <DailyWearClockSection onAddToBag={handleAddToBag} />
-
-        <MayuriHaarSection
-          onAddToBag={handleAddToBag}
-          onOpenTryOn={() => setTryOnOpen(true)}
+        <FGRibbonDivider
+          topColor="#F6F1E7"
+          bottomColor="#1A0608"
+          variant="ribbon-sweep"
+          showKeystone
         />
 
-        <HallmarkSection />
+        <HallmarkGuaranteeSection
+          onOpenBooking={() => handleOpenBooking('Karatmeter Purity Verification Visit')}
+        />
+
+        <FGRibbonDivider
+          topColor="#1A0608"
+          bottomColor="#EAE0D0"
+          variant="crest-arch"
+          showKeystone
+        />
+
+        <BrandStorySection
+          onOpenBooking={() => handleOpenBooking('Visit Naupada, Thane Showroom')}
+        />
+
+        <FGRibbonDivider
+          topColor="#EAE0D0"
+          bottomColor="#140E0C"
+          variant="crescent-dome"
+          showKeystone
+        />
 
         <CraftsmanshipSection />
 
-        <FestiveEditSection onAddToBag={handleAddToBag} />
+        <FGRibbonDivider
+          topColor="#140E0C"
+          bottomColor="#F6F1E7"
+          variant="infinity-wave"
+          showKeystone
+        />
 
-        <TestimonialsSection />
+        <SignaturePiecesSection
+          onInspectPiece={(piece) => setSelectedPiece(piece)}
+          onOpenBooking={() => handleOpenBooking('Custom Sketch or Heirloom Order')}
+        />
+
+        <FGRibbonDivider
+          topColor="#F6F1E7"
+          bottomColor="#160709"
+          variant="crest-arch"
+          showKeystone
+        />
+
+        <BridalBespokeSection
+          onOpenBooking={() => handleOpenBooking('Private Bridal Lounge Consultation')}
+        />
+
+        <FGRibbonDivider
+          topColor="#160709"
+          bottomColor="#EAE0D0"
+          variant="ribbon-sweep"
+          showKeystone
+        />
+
+        <ContactSection />
+
+        <FGRibbonDivider
+          topColor="#EAE0D0"
+          bottomColor="#110C0A"
+          variant="crescent-dome"
+          showKeystone
+        />
       </main>
 
       <FooterSection
-        onOpenBooking={() => setBookingOpen(true)}
-        onNavigateCollection={handleNavigateCollection}
         onScrollToSection={handleScrollToSection}
+        onOpenBooking={() => handleOpenBooking('Plan Visit to Gokhale Road, Naupada')}
       />
 
-      {/* Interactive Drawers & Modals */}
-      <BagDrawer
-        isOpen={bagOpen}
-        onClose={() => setBagOpen(false)}
-        items={bagItems}
-        onRemoveItem={handleRemoveFromBag}
-        onClearBag={handleClearBag}
+      <PieceDossierModal
+        piece={selectedPiece}
+        onClose={() => setSelectedPiece(null)}
+        onBookViewing={() =>
+          handleOpenBooking(selectedPiece ? `${selectedPiece.name} (${selectedPiece.code})` : '')
+        }
       />
 
       <BookingModal
         isOpen={bookingOpen}
         onClose={() => setBookingOpen(false)}
-      />
-
-      <TryOnModal
-        isOpen={tryOnOpen}
-        onClose={() => setTryOnOpen(false)}
-        onOpenBooking={() => setBookingOpen(true)}
-      />
-
-      <SearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onAddToBag={handleAddToBag}
+        prefilledTopic={bookingTopic}
       />
     </div>
   );
 }
-
